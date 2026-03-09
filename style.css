@@ -1,0 +1,209 @@
+/* ===============================
+   🚀 MISSION CONTROL PRO - 2026
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* 🌌 Star Background */
+canvas#stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* ===============================
+   🎨 GLASSMORPHISM
+================================= */
+
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow:
+    0 8px 32px rgba(0, 255, 255, 0.2),
+    inset 0 0 10px rgba(255, 255, 255, 0.05);
+  transition: 0.4s ease;
+}
+
+.glass:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 12px 40px rgba(0, 255, 255, 0.4),
+    inset 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+/* ===============================
+   🔐 LOGIN PAGE
+================================= */
+
+.center-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-card {
+  width: 350px;
+  text-align: center;
+}
+
+.login-card h1 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: cyan;
+}
+
+.login-card p {
+  font-size: 14px;
+  margin-bottom: 20px;
+  opacity: 0.7;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, textarea {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+/* ===============================
+   🔘 BUTTONS
+================================= */
+
+button {
+  padding: 10px 15px;
+  background: linear-gradient(45deg, cyan, blue);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  color: black;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px cyan;
+}
+
+/* ===============================
+   📊 HEADER
+================================= */
+
+.header {
+  margin: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h2 {
+  color: cyan;
+}
+
+/* ===============================
+   📊 DASHBOARD GRID
+================================= */
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+/* ===============================
+   📡 TELEMETRY TEXT
+================================= */
+
+.dashboard p {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.dashboard span {
+  color: cyan;
+  font-weight: bold;
+}
+
+/* ===============================
+   🧠 TEXTAREA (ADMIN)
+================================= */
+
+textarea {
+  resize: none;
+  margin-bottom: 10px;
+}
+
+/* ===============================
+   ✨ ANIMATIONS
+================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.glass {
+  animation: fadeIn 1s ease;
+}
+
+/* ===============================
+   📱 RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+  .header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .login-card {
+    width: 90%;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+}
